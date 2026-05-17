@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savings Pots</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Display', -apple-system, sans-serif;
+    background: transparent;
+    color: #fff;
+    padding: 12px;
+  }
+  h2 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 12px;
+  }
+  .pot {
+    margin-bottom: 14px;
+  }
+  .pot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .pot-name {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .pot-amount {
+    font-size: 13px;
+    opacity: 0.7;
+    cursor: pointer;
+  }
+  .pot-amount:hover { opacity: 1; }
+  .bar-bg {
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+  .london .bar-fill { background: #fa5252; }
+  .car .bar-fill { background: #fd7e14; }
+  .life .bar-fill { background: #40c057; }
+  .target {
+    font-size: 11px;
+    opacity: 0.4;
+    margin-top: 3px;
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+<h2>Savings Pots</h2>
+
+<div class="pot london">
+  <div class="pot-header">
+    <span class="pot-name">🏙️ London</span>
+    <span class="pot-amount" onclick="editPot('london-val', 'london-bar', 5000)">£<span id="london-val">0</span></span>
+  </div>
+  <div class="bar-bg"><div class="bar-fill" id="london-bar" style="width:0%"></div></div>
+  <div class="target">Target: £5,000</div>
+</div>
+
+<div class="pot car">
+  <div class="pot-header">
+    <span class="pot-name">🚗 Car</span>
+    <span class="pot-amount" onclick="editPot('car-val', 'car-bar', 2000)">£<span id="car-val">0</span></span>
+  </div>
+  <div class="bar-bg"><div class="bar-fill" id="car-bar" style="width:0%"></div></div>
+  <div class="target">Target: £2,000</div>
+</div>
+
+<div class="pot life">
+  <div class="pot-header">
+    <span class="pot-name">✨ Life</span>
+    <span class="pot-amount" onclick="editPot('life-val', 'life-bar', 3000)">£<span id="life-val">0</span></span>
+  </div>
+  <div class="bar-bg"><div class="bar-fill" id="life-bar" style="width:0%"></div></div>
+  <div class="target">Target: £3,000</div>
+</div>
+
+<script>
+  const pots = JSON.parse(localStorage.getItem('savings-pots') || '{"london":0,"car":0,"life":0}');
+  
+  function render() {
+    document.getElementById('london-val').textContent = pots.london.toLocaleString();
+    document.getElementById('car-val').textContent = pots.car.toLocaleString();
+    document.getElementById('life-val').textContent = pots.life.toLocaleString();
+    document.getElementById('london-bar').style.width = Math.min(100, (pots.london / 5000) * 100) + '%';
+    document.getElementById('car-bar').style.width = Math.min(100, (pots.car / 2000) * 100) + '%';
+    document.getElementById('life-bar').style.width = Math.min(100, (pots.life / 3000) * 100) + '%';
+  }
+
+  function editPot(valId, barId, target) {
+    const key = valId.replace('-val', '');
+    const current = pots[key];
+    const newVal = prompt(`Update ${key} pot (current: £${current}):`, current);
+    if (newVal !== null && !isNaN(newVal)) {
+      pots[key] = parseInt(newVal);
+      localStorage.setItem('savings-pots', JSON.stringify(pots));
+      render();
+    }
+  }
+
+  render();
+</script>
+</body>
+</html>

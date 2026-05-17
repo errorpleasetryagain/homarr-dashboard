@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "name": "Adam's Dashboard",
+  "backgroundImageUrl": null,
+  "backgroundImageAttachment": "fixed",
+  "backgroundImageRepeat": "no-repeat",
+  "backgroundImageSize": "cover",
+  "primaryColor": "#fa5252",
+  "secondaryColor": "#fd7e14",
+  "shade": 7,
+  "customCss": "",
+  "apps": [
+    {
+      "id": "navidrome",
+      "name": "Navidrome",
+      "url": "http://192.168.1.43:4533",
+      "behaviour": {
+        "isOpeningNewTab": true,
+        "externalUrl": ""
+      },
+      "network": {
+        "enableProxy": false,
+        "okStatus": [200]
+      },
+      "appearance": {
+        "iconUrl": "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/navidrome.png",
+        "iconMdiFallbackName": "music"
+      },
+      "integration": {
+        "type": "navidrome",
+        "properties": [
+          { "field": "serverUrl", "type": "private", "value": "http://192.168.1.43:4533" }
+        ]
+      }
+    },
+    {
+      "id": "truenas",
+      "name": "TrueNAS (Nasty Nas)",
+      "url": "http://192.168.1.43",
+      "behaviour": {
+        "isOpeningNewTab": true,
+        "externalUrl": ""
+      },
+      "network": {
+        "enableProxy": false,
+        "okStatus": [200]
+      },
+      "appearance": {
+        "iconUrl": "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/truenas.png",
+        "iconMdiFallbackName": "nas"
+      },
+      "integration": {
+        "type": null,
+        "properties": []
+      }
+    },
+    {
+      "id": "notion",
+      "name": "Notion (Notes)",
+      "url": "https://notion.so",
+      "behaviour": {
+        "isOpeningNewTab": true,
+        "externalUrl": ""
+      },
+      "network": {
+        "enableProxy": false,
+        "okStatus": [200]
+      },
+      "appearance": {
+        "iconUrl": "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/notion.png",
+        "iconMdiFallbackName": "notebook"
+      },
+      "integration": {
+        "type": null,
+        "properties": []
+      }
+    },
+    {
+      "id": "podcasts",
+      "name": "Apple Podcasts",
+      "url": "https://podcasts.apple.com",
+      "behaviour": {
+        "isOpeningNewTab": true,
+        "externalUrl": ""
+      },
+      "network": {
+        "enableProxy": false,
+        "okStatus": [200]
+      },
+      "appearance": {
+        "iconUrl": "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/apple-podcasts.png",
+        "iconMdiFallbackName": "podcast"
+      },
+      "integration": {
+        "type": null,
+        "properties": []
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "id": "calendar",
+      "type": "calendar",
+      "area": {
+        "type": "wrapper",
+        "properties": {
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 3
+        }
+      },
+      "properties": {
+        "display": "month",
+        "filterByDays": 14,
+        "startDay": 1
+      }
+    },
+    {
+      "id": "rss-news",
+      "type": "rss",
+      "area": {
+        "type": "wrapper",
+        "properties": {
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 4
+        }
+      },
+      "properties": {
+        "rssFeedUrl": [
+          "https://www.formula1.com/content/fom-website/en/latest/all.xml",
+          "https://feeds.feedburner.com/dezeen",
+          "https://www.theverge.com/rss/index.xml",
+          "https://www.vogue.co.uk/feed/rss"
+        ],
+        "maximumAmountOfArticles": 20,
+        "textLines": 2
+      }
+    },
+    {
+      "id": "savings-tracker",
+      "type": "iframe",
+      "area": {
+        "type": "wrapper",
+        "properties": {
+          "x": 8,
+          "y": 0,
+          "w": 4,
+          "h": 3
+        }
+      },
+      "properties": {
+        "embedUrl": "",
+        "allowFullScreen": false,
+        "allowScrolling": false,
+        "allowTransparency": true
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-media",
+      "name": "Media",
+      "position": 0,
+      "kind": "category",
+      "apps": ["navidrome", "podcasts"]
+    },
+    {
+      "id": "section-home",
+      "name": "Home Lab",
+      "position": 1,
+      "kind": "category",
+      "apps": ["truenas"]
+    },
+    {
+      "id": "section-life",
+      "name": "Life",
+      "position": 2,
+      "kind": "category",
+      "apps": ["notion"]
+    }
+  ]
+}
